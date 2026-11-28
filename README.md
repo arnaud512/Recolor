@@ -1,4 +1,6 @@
-# Recolor
+<p align="center"><img src="docs/icon.png" width="128" height="128" alt="Recolor icon"></p>
+
+<h1 align="center">Recolor</h1>
 
 A macOS menu bar app for color-blind people. It recolors **only the apps you choose**, such as a git client whose red and green diff lines look the same, or the whole screen.
 
