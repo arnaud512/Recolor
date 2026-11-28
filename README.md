@@ -2,74 +2,111 @@
 
 <h1 align="center">Recolor</h1>
 
-A macOS menu bar app for color-blind people. It recolors **only the apps you choose**, such as a git client whose red and green diff lines look the same, or the whole screen.
+<p align="center">
+  <strong>Tell red from green again, only where it matters.</strong><br>
+  A free macOS menu bar app that recolors the apps you choose for color-blind eyes,<br>
+  and shows everyone else how color-blind people see their work.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/macOS-15%2B-black?logo=apple" alt="macOS 15+">
+  <img src="https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white" alt="Swift 6">
+  <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license">
+  <img src="https://img.shields.io/badge/languages-13-informational" alt="13 languages">
+  <img src="https://img.shields.io/badge/price-free-brightgreen" alt="Free">
+</p>
 
 ![A git diff in Tower, as seen with deuteranopia, before and after Recolor](docs/diff.png)
 
-macOS has built-in color filters (Accessibility > Display > Color Filters), but they always cover the whole screen. Recolor applies the same corrections window by window, and adds daltonization and a color-blindness simulator, so designers and developers can also check how their own app looks to color-blind users.
+<p align="center"><em>Top: normal vision. Bottom: the same screens as seen with deuteranopia.<br>Without Recolor, deleted and added lines turn the same brown. With Recolor, they become blue and yellow.</em></p>
+
+## The problem
+
+Around **1 in 12 men** and **1 in 200 women** are color-blind. For most of them, red and green look alike, and that is exactly the pair our software loves: git diffs, test results, stock charts, status dots, error messages, maps.
+
+macOS has color filters built in (Accessibility > Display > Color Filters), but they recolor **the whole screen**. Your photos, your videos, your design work, everything shifts, just to read one diff. So most people turn them off and squint.
+
+## The fix
+
+Recolor applies the correction **only to the apps you tick**. Your git client gets readable diffs; Photos, Safari and the rest of your screen keep their true colors.
 
 <p align="center">
   <img src="docs/panel.png" width="300" alt="Menu bar panel: filtered apps, whole screen switch, current filter">
   <img src="docs/settings.png" width="520" alt="Settings: filter, method (Apple, daltonization, simulation) and intensity">
 </p>
 
-## Features
+- **Per app, in one click.** Tick an app in the menu bar panel: its windows, sheets, menus and popovers are recolored, nothing else. Or press `⌃⌥⌘A` to toggle the app in front.
+- **Or the whole screen**, with one switch or `⌃⌥⌘G`.
+- **All the main types of color blindness**: Red/Green (protanopia), Green/Red (deuteranopia), Blue/Yellow (tritanopia) and Gray, each with an intensity slider for the milder forms (protanomaly, deuteranomaly, tritanomaly).
+- **Two ways to correct**:
+  - **Apple**: the exact color filters of macOS, now per app.
+  - **Daltonization**: simulates your vision, then moves what you miss to colors you see well. Colors you already see correctly barely change.
+- **One setting for all apps, or one per app.** A stronger filter for your git client, a gentle one for your charts.
+- **See it instantly**: every filter shows its effect on a color spectrum, before and after.
+- **Out of the way**: `⌃⌥⌘B` turns everything on or off, a small bubble confirms each shortcut, and the menu bar icon tells you what is filtered.
+- **Not sure which type you have?** A link to a free online test is one click away in the settings.
 
-- **Per-app filtering**: tick apps in the menu bar panel; their windows, sheets, menus and popovers are filtered, nothing else.
-- **Whole screen mode**: one switch to filter every display.
-- **Filters**: Grayscale, Red/Green (protanopia), Green/Red (deuteranopia), Blue/Yellow (tritanopia), each with an intensity slider (mild forms, the "-anomaly" ones, use the same filter at a lower intensity).
-- **Two correction methods**:
-  - **Apple**: the exact matrices of the macOS color filters.
-  - **Daltonization** (Fidaner et al. 2005): simulates the color-blind view, then moves what is lost to green and blue, so colors already seen well change less. Red-green only; Blue/Yellow keeps Apple's recipe because the simulation model does not hold for tritanopia.
-- **Simulator** (Machado et al. 2009): shows what a color-blind person sees, to check your own app's accessibility or to show others how you see (see [Test your app for color blindness](#test-your-app-for-color-blindness)). The intensity is the severity (mild forms at low values); Gray simulates achromatopsia.
-- **Own setting per app**, or one global setting for all apps.
-- **Shortcuts**: `⌃⌥⌘B` turns Recolor on or off, `⌃⌥⌘A` filters (or stops filtering) the app in front, `⌃⌥⌘G` turns whole screen mode on or off, each with a confirmation bubble.
-- **Screenshots and screen sharing** keep the original colors.
-- Menu bar icon shows the state: struck through when off, one circle filled when at least one app is filtered, both filled in whole screen mode.
-- Open at login, link to an online color-blindness test.
-- Localized in English, French, German, Spanish, Italian, Portuguese (Brazil and Portugal), Dutch, Russian, Japanese, Korean and Chinese (Simplified and Traditional).
+## See through color-blind eyes
 
-## Test your app for color blindness
+Recolor is also a **color-blindness simulator**, for two kinds of people:
 
-About 1 in 12 men and 1 in 200 women have a color vision deficiency. Recolor's simulator shows your app, website or design the way they see it, live, while you use it:
+**Designers and developers**: check your app, website or mockup the way color-blind users see it, live, while you work.
 
-1. Open Recolor's settings, choose **Simulation** as the method, then the type: Red/Green (protanopia), Green/Red (deuteranopia, the most common), Blue/Yellow (tritanopia) or Gray (achromatopsia).
-2. Set the intensity: it is the severity. Low values show the mild forms (protanomaly, deuteranomaly, tritanomaly), 100% the complete ones.
-3. Tick your app in the menu bar panel (Xcode's Simulator, a browser, Figma…), or press `⌃⌥⌘G` for the whole screen.
-4. Press `⌃⌥⌘A` (or `⌃⌥⌘G`) to flip between normal and simulated vision while you look at the same screen.
+1. In the settings, choose **Simulation** as the method, then a type (Green/Red is the most common).
+2. Set the intensity: it is the severity, from mild forms to complete color blindness.
+3. Tick your app (Xcode's Simulator, a browser, Figma…) or press `⌃⌥⌘G` for the whole screen.
+4. Flip between normal and simulated vision with `⌃⌥⌘A` or `⌃⌥⌘G` on the same screen.
 
-What to look for: information carried by color alone (red error vs green success, chart series, status dots, links, form validation), which the WCAG success criterion 1.4.1 "Use of Color" asks to back up with text, icons or patterns.
+Look for information carried by color alone: red error versus green success, chart series, status dots, links, form validation. WCAG success criterion 1.4.1 "Use of Color" asks to back it up with text, icons or patterns.
 
-Limits: the simulation is a model (Machado et al. 2009), close to what most color-blind people report but not exact for everyone. Screenshots and screen recordings show the original colors, so they cannot capture the simulated view.
+**Color-blind people**: show your friends, family or team how you actually see their slides, dashboards and maps. It explains more than any description.
+
+The simulation uses the model of Machado et al. (2009), the reference in research and in most simulators. It is close to what most color-blind people report, but no model is exact for everyone.
+
+## Why you can trust it
+
+- **No permissions.** Recolor never reads your screen: macOS itself applies the colors, on the GPU, while drawing.
+- **Your screenshots stay true.** Screenshots and screen sharing show the original colors, not the filtered ones.
+- **Light.** About 1% of one CPU core at idle on an Apple Silicon Mac (measured on the author's machine).
+- **Private.** No network, no account, no analytics. Settings stay on your Mac.
+- **Free and open source**, MIT licensed. Read every line.
 
 ## Install
 
-Requirements: macOS 15 or later, Xcode command line tools. Tested on macOS 27 (Apple Silicon).
+Recolor is built from source in about a minute. You need macOS 15 or later and the Xcode command line tools (`xcode-select --install`).
 
 ```sh
-git clone <this repo> && cd Recolor
-./build.sh run      # builds build/Recolor.app (ad-hoc signed) and opens it
+git clone https://github.com/arnaud512/Recolor.git && cd Recolor
+./build.sh run      # builds build/Recolor.app and opens it
 ```
 
-Copy `build/Recolor.app` to `/Applications` to keep it, then turn on "Open Recolor at login" in its settings.
+Then move `build/Recolor.app` to `/Applications` and turn on **Open Recolor at login** in its settings. The icon appears in the menu bar: two crossing circles.
 
-No permission is needed: Recolor never reads the screen.
+Speaks English, French, German, Spanish, Italian, Portuguese (Brazil and Portugal), Dutch, Russian, Japanese, Korean and Chinese (Simplified and Traditional).
 
-## How it works
+## FAQ
+
+**Is it really free?** Yes. No trial, no in-app purchase, no ads.
+
+**Why isn't it on the Mac App Store?** Recolor uses private macOS APIs to recolor single windows, which the App Store does not allow.
+
+**Will a macOS update break it?** It can: those private APIs are not guaranteed by Apple. Recolor checks for them at launch and tells you "Not compatible with this version of macOS" instead of misbehaving. It is tested on macOS 27.
+
+**Which filter should I pick?** Start with Green/Red (deuteranopia), the most common type, at 100%, with your app open next to the settings window: it changes live. Try Daltonization too, and keep what makes the two colors you confuse easiest to tell apart.
+
+**Does it work with the macOS color filters on?** Yes, but both effects add up. Turn the macOS filter off (`⌥⌘F5`) for apps that Recolor handles.
+
+## Under the hood
 
 For each window of a chosen app, Recolor keeps a transparent, click-through window exactly over it and just in front of it. That window holds a `CABackdropLayer` with a CoreAnimation `lut` filter: WindowServer applies a 3D color table to whatever is behind it, on the GPU, while compositing. There is no screen capture and no extra rendering pass in the app itself.
 
-- Window positions come from `CGWindowListCopyWindowInfo`, polled at 30 Hz while a mouse button is down (dragging) and 7.5 Hz otherwise.
+- Window positions come from `CGWindowListCopyWindowInfo`, polled at 30 Hz while a mouse button is down (dragging) and 7.5 Hz otherwise. A newly shown window or menu can appear unfiltered for a fraction of a second.
 - The color table is a 32 × 1024 sRGB image (red = x, green = y mod 32, blue = y / 32), stored with a 0.888 power to cancel the gamma the filter adds. This format was found by probing.
-- Apple's matrices were read from `MADisplayFilterCreate…` / `MADisplayFilterGetMatrix` (MediaAccessibility framework) on macOS 27 and are hard-coded in `Filters.swift`. Apple's intensity is a linear blend with the identity.
+- **Apple method**: the matrices were read from `MADisplayFilterCreate…` / `MADisplayFilterGetMatrix` (MediaAccessibility framework) on macOS 27 and are hard-coded in `Filters.swift`. Apple's intensity is a linear blend with the identity. They are applied to display (sRGB) values; `defaults write com.qeezon.Recolor matrixInLinearLight -bool true` applies them to linear light instead, for comparison (restart the app).
+- **Daltonization**: Fidaner et al. (2005) with Viénot's LMS model. Red-green only: Blue/Yellow keeps Apple's recipe, because that simulation model does not hold for tritanopia.
+- **Simulation**: Machado, Oliveira & Fernandes (2009), Table 1 (one matrix per 0.1 of severity, interpolated), applied to linear RGB. Gray uses Rec. 709 luminance (achromatopsia).
 
-### Limits
-
-- `CABackdropLayer`, `CAFilter` and its `lut` type are **private APIs**: a macOS update can break them. Recolor checks they exist and shows "Not compatible with this version of macOS" instead of crashing.
-- A newly shown window or menu can appear unfiltered for a fraction of a second, until the next poll.
-- The matrices are applied to display (sRGB) values. If Apple applies them to linear light instead, colors differ slightly; `defaults write com.qeezon.Recolor matrixInLinearLight -bool true` switches to linear light for comparison (restart the app).
-
-## Tests
+### Tests
 
 ```sh
 swift test                          # 40 tests (Swift Testing)
@@ -78,7 +115,7 @@ swift test --enable-code-coverage   # with coverage
 
 The tests cover the color maths (Apple matrices, daltonization, Machado simulation, intensity, color table layout and cache) and the settings model (defaults, persistence, migration of old settings). WindowServer rendering, window tracking, global shortcuts and SwiftUI views are not unit-tested: they need a real desktop.
 
-## Project layout
+### Project layout
 
 | File | Role |
 |---|---|
@@ -86,7 +123,7 @@ The tests cover the color maths (Apple matrices, daltonization, Machado simulati
 | `Sources/Recolor/PanelView.swift` | Menu bar panel (apps, whole screen, filter summary) |
 | `Sources/Recolor/SettingsView.swift` | Settings window (filter, method, intensity, general) |
 | `Sources/Recolor/Components.swift` | Filter tiles, spectrum strips, intensity slider |
-| `Sources/Recolor/HUD.swift` | Confirmation bubble of the front-app shortcut |
+| `Sources/Recolor/HUD.swift` | Confirmation bubble of the shortcuts |
 | `Sources/Recolor/Model.swift` | Settings, persistence, shortcuts |
 | `Sources/Recolor/Filters.swift` | Filters, methods, color table |
 | `Sources/Recolor/Machado.swift` | Simulation matrices by severity (Machado et al. 2009) |
@@ -95,6 +132,20 @@ The tests cover the color maths (Apple matrices, daltonization, Machado simulati
 | `Tests/RecolorTests/` | Unit tests |
 | `Resources/*.lproj` | Translations (keys are the English strings) |
 | `tools/make-icon.swift` | Draws the app icon (`swift tools/make-icon.swift`) |
+
+## Contributing
+
+Issues and pull requests are welcome, especially:
+
+- **Translations**: each language is one `Resources/<language>.lproj/Localizable.strings` file whose keys are the English strings.
+- **Feedback from color-blind users**: which filter and method work best for you, and in which apps.
+
+## Credits
+
+- Color filter matrices: Apple, macOS Accessibility.
+- Daltonization: O. Fidaner, P. Lin, N. Ozguven, *Analysis of Color Blindness* (2005), with the LMS model of F. Viénot, H. Brettel, J. Mollon (1999).
+- Simulation: G. M. Machado, M. M. Oliveira, L. A. F. Fernandes, *A Physiologically-based Model for Simulation of Color Vision Deficiency*, IEEE TVCG (2009).
+- Online test: [EnChroma](https://enchroma.com/pages/test).
 
 ## License
 
