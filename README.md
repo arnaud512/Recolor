@@ -9,11 +9,17 @@
 </p>
 
 <p align="center">
+  <img src="https://img.shields.io/github/v/release/arnaud512/Recolor?label=version" alt="Latest version">
   <img src="https://img.shields.io/badge/macOS-15%2B-black?logo=apple" alt="macOS 15+">
   <img src="https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white" alt="Swift 6">
   <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license">
   <img src="https://img.shields.io/badge/languages-13-informational" alt="13 languages">
   <img src="https://img.shields.io/badge/price-free-brightgreen" alt="Free">
+</p>
+
+<p align="center">
+  <a href="https://github.com/arnaud512/Recolor/releases/latest/download/Recolor.zip"><strong>⬇︎ Download Recolor for macOS</strong></a><br>
+  <sub>Free · signed and notarized by Apple · macOS 15 or later · Apple Silicon and Intel</sub>
 </p>
 
 ![A git diff in Tower, as seen with deuteranopia, before and after Recolor](docs/diff.png)
@@ -73,16 +79,22 @@ The simulation uses the model of Machado et al. (2009), the reference in researc
 
 ## Install
 
-Recolor is built from source in about a minute. You need macOS 15 or later and the Xcode command line tools (`xcode-select --install`).
+1. [Download **Recolor.zip**](https://github.com/arnaud512/Recolor/releases/latest/download/Recolor.zip) and open it.
+2. Drag **Recolor** to your Applications folder and open it. It is signed and notarized by Apple, so it opens without a warning.
+3. The icon appears in the menu bar: two crossing circles. Tick the apps to recolor, and turn on **Open Recolor at login** in the settings.
+
+Requires macOS 15 or later, on Apple Silicon or Intel.
+
+Speaks English, French, German, Spanish, Italian, Portuguese (Brazil and Portugal), Dutch, Russian, Japanese, Korean and Chinese (Simplified and Traditional).
+
+### Build from source
+
+You need the Xcode command line tools (`xcode-select --install`).
 
 ```sh
 git clone https://github.com/arnaud512/Recolor.git && cd Recolor
-./build.sh run      # builds build/Recolor.app and opens it
+./build.sh run      # builds build/Recolor.app (ad-hoc signed) and opens it
 ```
-
-Then move `build/Recolor.app` to `/Applications` and turn on **Open Recolor at login** in its settings. The icon appears in the menu bar: two crossing circles.
-
-Speaks English, French, German, Spanish, Italian, Portuguese (Brazil and Portugal), Dutch, Russian, Japanese, Korean and Chinese (Simplified and Traditional).
 
 ## FAQ
 
@@ -114,6 +126,10 @@ swift test --enable-code-coverage   # with coverage
 ```
 
 The tests cover the color maths (Apple matrices, daltonization, Machado simulation, intensity, color table layout and cache) and the settings model (defaults, persistence, migration of old settings). WindowServer rendering, window tracking, global shortcuts and SwiftUI views are not unit-tested: they need a real desktop.
+
+### Releasing
+
+`./build.sh release` builds a universal app, signs it with a "Developer ID Application" certificate and the hardened runtime, notarizes it, staples the ticket and writes `build/Recolor-<version>.zip`. Notarization credentials come from `NOTARY_PROFILE` (a `notarytool store-credentials` profile) or from `NOTARY_KEY`, `NOTARY_KEY_ID` and `NOTARY_ISSUER` (an App Store Connect API key).
 
 ### Project layout
 
