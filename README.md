@@ -22,9 +22,9 @@
   <sub>Free · signed and notarized by Apple · macOS 15 or later · Apple Silicon and Intel</sub>
 </p>
 
-![A git diff in Tower, as seen with deuteranopia, before and after Recolor](docs/diff.png)
+![A git diff in Tower with normal vision, then as seen with protanopia, deuteranopia and tritanopia, without and with Recolor](docs/diff.png)
 
-<p align="center"><em>Top: normal vision. Bottom: the same screens as seen with deuteranopia.<br>Without Recolor, deleted and added lines turn the same brown. With Recolor, they become blue and yellow.</em></p>
+<p align="center"><em>A git diff in Tower. Top: normal vision. Below: the same diff as seen with each type of color blindness (simulated), without and with Recolor's matching filter.<br>With protanopia and deuteranopia, deleted and added lines turn the same brown; Recolor makes them blue and yellow. Tritanopia keeps red and green apart, so there the filter changes little.</em></p>
 
 ## The problem
 
