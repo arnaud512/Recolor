@@ -59,4 +59,4 @@
 "Turn whole screen mode on or off" = "開啟或關閉「整個螢幕」模式";
 "Simulation" = "模擬";
 "(simulated)" = "（模擬）";
-"Simulation: shows what a color-blind person sees, to test your apps or to show others how you see. Intensity is the severity: low values for mild forms, 100 % for complete color blindness. Gray simulates achromatopsia." = "模擬：顯示色盲人士看到的畫面，用來測試你的 App，或向他人展示你看到的樣子。強度即嚴重程度：低值對應輕度，100% 對應完全色盲。灰色模擬全色盲。";
+"Simulation: shows what a color-blind person sees, to test your apps or to show others how you see. Intensity is the severity: low values for mild forms, 100% for complete color blindness. Gray simulates achromatopsia." = "模擬：顯示色盲人士看到的畫面，用來測試你的 App，或向他人展示你看到的樣子。強度即嚴重程度：低值對應輕度，100% 對應完全色盲。灰色模擬全色盲。";

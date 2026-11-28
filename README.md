@@ -8,6 +8,11 @@ A macOS menu bar app for color-blind people. It recolors **only the apps you cho
 
 macOS has built-in color filters (Accessibility > Display > Color Filters), but they always cover the whole screen. Recolor applies the same corrections window by window, and adds daltonization and a color-blindness simulator.
 
+<p align="center">
+  <img src="docs/panel.png" width="300" alt="Menu bar panel: filtered apps, whole screen switch, current filter">
+  <img src="docs/settings.png" width="520" alt="Settings: filter, method (Apple, daltonization, simulation) and intensity">
+</p>
+
 ## Features
 
 - **Per-app filtering**: tick apps in the menu bar panel; their windows, sheets, menus and popovers are filtered, nothing else.

@@ -59,7 +59,7 @@ private struct FilterSettings: View {
             } footer: {
                 VStack(alignment: .leading, spacing: 6) {
                     Text("Apple: the recipe of the macOS color filters. Daltonization: simulates your vision, then moves what you lose to green and blue; colors you already see well change less (red-green only: Blue/Yellow keeps Apple's recipe). Mild forms (-anomaly): same filter, lower intensity. Tip: keep your app open next to this window, it changes live.")
-                    Text("Simulation: shows what a color-blind person sees, to test your apps or to show others how you see. Intensity is the severity: low values for mild forms, 100 % for complete color blindness. Gray simulates achromatopsia.")
+                    Text("Simulation: shows what a color-blind person sees, to test your apps or to show others how you see. Intensity is the severity: low values for mild forms, 100% for complete color blindness. Gray simulates achromatopsia.")
                 }
                 .foregroundStyle(.secondary)
             }
