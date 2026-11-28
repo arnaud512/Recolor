@@ -6,7 +6,7 @@ A macOS menu bar app for color-blind people. It recolors **only the apps you cho
 
 ![A git diff in Tower, as seen with deuteranopia, before and after Recolor](docs/diff.png)
 
-macOS has built-in color filters (Accessibility > Display > Color Filters), but they always cover the whole screen. Recolor applies the same corrections window by window, and adds daltonization and a color-blindness simulator.
+macOS has built-in color filters (Accessibility > Display > Color Filters), but they always cover the whole screen. Recolor applies the same corrections window by window, and adds daltonization and a color-blindness simulator, so designers and developers can also check how their own app looks to color-blind users.
 
 <p align="center">
   <img src="docs/panel.png" width="300" alt="Menu bar panel: filtered apps, whole screen switch, current filter">
@@ -21,13 +21,26 @@ macOS has built-in color filters (Accessibility > Display > Color Filters), but 
 - **Two correction methods**:
   - **Apple**: the exact matrices of the macOS color filters.
   - **Daltonization** (Fidaner et al. 2005): simulates the color-blind view, then moves what is lost to green and blue, so colors already seen well change less. Red-green only; Blue/Yellow keeps Apple's recipe because the simulation model does not hold for tritanopia.
-- **Simulator** (Machado et al. 2009): shows what a color-blind person sees, to test your own apps or to show others how you see. The intensity is the severity (mild forms at low values); Gray simulates achromatopsia.
+- **Simulator** (Machado et al. 2009): shows what a color-blind person sees, to check your own app's accessibility or to show others how you see (see [Test your app for color blindness](#test-your-app-for-color-blindness)). The intensity is the severity (mild forms at low values); Gray simulates achromatopsia.
 - **Own setting per app**, or one global setting for all apps.
 - **Shortcuts**: `⌃⌥⌘B` turns Recolor on or off, `⌃⌥⌘A` filters (or stops filtering) the app in front, `⌃⌥⌘G` turns whole screen mode on or off, each with a confirmation bubble.
 - **Screenshots and screen sharing** keep the original colors.
 - Menu bar icon shows the state: struck through when off, one circle filled when at least one app is filtered, both filled in whole screen mode.
 - Open at login, link to an online color-blindness test.
 - Localized in English, French, German, Spanish, Italian, Portuguese (Brazil and Portugal), Dutch, Russian, Japanese, Korean and Chinese (Simplified and Traditional).
+
+## Test your app for color blindness
+
+About 1 in 12 men and 1 in 200 women have a color vision deficiency. Recolor's simulator shows your app, website or design the way they see it, live, while you use it:
+
+1. Open Recolor's settings, choose **Simulation** as the method, then the type: Red/Green (protanopia), Green/Red (deuteranopia, the most common), Blue/Yellow (tritanopia) or Gray (achromatopsia).
+2. Set the intensity: it is the severity. Low values show the mild forms (protanomaly, deuteranomaly, tritanomaly), 100% the complete ones.
+3. Tick your app in the menu bar panel (Xcode's Simulator, a browser, Figma…), or press `⌃⌥⌘G` for the whole screen.
+4. Press `⌃⌥⌘A` (or `⌃⌥⌘G`) to flip between normal and simulated vision while you look at the same screen.
+
+What to look for: information carried by color alone (red error vs green success, chart series, status dots, links, form validation), which the WCAG success criterion 1.4.1 "Use of Color" asks to back up with text, icons or patterns.
+
+Limits: the simulation is a model (Machado et al. 2009), close to what most color-blind people report but not exact for everyone. Screenshots and screen recordings show the original colors, so they cannot capture the simulated view.
 
 ## Install
 
