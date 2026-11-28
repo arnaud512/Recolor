@@ -1,8 +1,10 @@
 # Recolor
 
-A macOS menu bar app for color-blind people: it applies a color filter **only to the apps you choose** (for example a git client whose red/green diff is hard to read), or to the whole screen.
+A macOS menu bar app for color-blind people. It recolors **only the apps you choose**, such as a git client whose red and green diff lines look the same, or the whole screen.
 
-macOS has built-in color filters (Accessibility > Display > Color Filters), but they always cover the whole screen. Recolor uses the same color corrections, window by window.
+![A git diff in Tower, as seen with deuteranopia, before and after Recolor](docs/diff.png)
+
+macOS has built-in color filters (Accessibility > Display > Color Filters), but they always cover the whole screen. Recolor applies the same corrections window by window, and adds daltonization and a color-blindness simulator.
 
 ## Features
 
