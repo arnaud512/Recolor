@@ -22,7 +22,10 @@
   <sub>Free · signed and notarized by Apple · macOS 15 or later · Apple Silicon and Intel</sub>
 </p>
 
-![The same git diff in Tower: with normal vision, as seen with deuteranopia, and as seen with deuteranopia through Recolor](docs/hero.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/hero-dark.png">
+  <img src="docs/hero-light.png" alt="The same git diff in Tower: with normal vision, as seen with deuteranopia, and as seen with deuteranopia through Recolor">
+</picture>
 
 <p align="center"><em>One git diff, three ways. With deuteranopia, deleted and added lines turn the same brown. Through Recolor, they become blue and yellow.</em></p>
 
