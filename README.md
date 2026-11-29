@@ -22,9 +22,9 @@
   <sub>Free · signed and notarized by Apple · macOS 15 or later · Apple Silicon and Intel</sub>
 </p>
 
-![A git diff in Tower with normal vision, then as seen with protanopia, deuteranopia and tritanopia, without and with Recolor](docs/diff.png)
+![The same git diff in Tower: with normal vision, as seen with deuteranopia, and as seen with deuteranopia through Recolor](docs/hero.png)
 
-<p align="center"><em>A git diff in Tower. Top: normal vision. Below: the same diff as seen with each type of color blindness (simulated), without and with Recolor's matching filter.<br>With protanopia and deuteranopia, deleted and added lines turn the same brown; Recolor makes them blue and yellow. Tritanopia keeps red and green apart, so there the filter changes little.</em></p>
+<p align="center"><em>One git diff, three ways. With deuteranopia, deleted and added lines turn the same brown. Through Recolor, they become blue and yellow.</em></p>
 
 ## The problem
 
@@ -66,6 +66,10 @@ Recolor is also a **color-blindness simulator**, for two kinds of people:
 Look for information carried by color alone: red error versus green success, chart series, status dots, links, form validation. WCAG success criterion 1.4.1 "Use of Color" asks to back it up with text, icons or patterns.
 
 **Color-blind people**: show your friends, family or team how you actually see their slides, dashboards and maps. It explains more than any description.
+
+![A git diff in Tower with normal vision, then as seen with protanopia, deuteranopia and tritanopia, without and with Recolor](docs/diff.png)
+
+<p align="center"><em>The same diff with each type of color blindness (simulated), without and with Recolor's matching filter. Tritanopia keeps red and green apart, so there the filter changes little.</em></p>
 
 The simulation uses the model of Machado et al. (2009), the reference in research and in most simulators. It is close to what most color-blind people report, but no model is exact for everyone.
 
