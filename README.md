@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/arnaud512/Recolor/releases/latest/download/Recolor.zip"><strong>⬇︎ Download Recolor for macOS</strong></a><br>
+  <a href="https://github.com/arnaud512/Recolor/releases/latest/download/Recolor.zip"><img src="docs/download.png" width="368" alt="Download Recolor for macOS"></a><br>
   <sub>Free · signed and notarized by Apple · macOS 15 or later · Apple Silicon and Intel</sub>
 </p>
 
