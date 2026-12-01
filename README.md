@@ -119,7 +119,8 @@ git clone https://github.com/arnaud512/Recolor.git && cd Recolor
 
 For each window of a chosen app, Recolor keeps a transparent, click-through window exactly over it and just in front of it. That window holds a `CABackdropLayer` with a CoreAnimation `lut` filter: WindowServer applies a 3D color table to whatever is behind it, on the GPU, while compositing. There is no screen capture and no extra rendering pass in the app itself.
 
-- Window positions come from `CGWindowListCopyWindowInfo`, polled at 30 Hz while a mouse button is down (dragging) and 7.5 Hz otherwise. A newly shown window or menu can appear unfiltered for a fraction of a second.
+- Window positions come from `CGWindowListCopyWindowInfo`, polled at 60 Hz while a mouse button is down and for half a second after, 7.5 Hz otherwise. A newly shown window or menu can appear unfiltered for a fraction of a second.
+- When no other window overlaps a chosen window from the front, its filter window sits one window level above it, so a click that brings the app's window forward cannot pass in front of the filter.
 - The color table is a 32 × 1024 sRGB image (red = x, green = y mod 32, blue = y / 32), stored with a 0.888 power to cancel the gamma the filter adds. This format was found by probing.
 - **Apple method**: the matrices were read from `MADisplayFilterCreate…` / `MADisplayFilterGetMatrix` (MediaAccessibility framework) on macOS 27 and are hard-coded in `Filters.swift`. Apple's intensity is a linear blend with the identity. They are applied to display (sRGB) values; `defaults write com.qeezon.Recolor matrixInLinearLight -bool true` applies them to linear light instead, for comparison (restart the app).
 - **Daltonization**: Fidaner et al. (2005) with Viénot's LMS model. Red-green only: Blue/Yellow keeps Apple's recipe, because that simulation model does not hold for tritanopia.

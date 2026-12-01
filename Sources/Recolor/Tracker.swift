@@ -67,6 +67,7 @@ final class Tracker {
     /// Leaves out the menu bar (24) and status items (25).
     private static let filteredLayers = Set(0...103).subtracting([24, 25])
 
+    private static let ownPID = getpid()
     private var pids: [pid_t: String] = [:]
     private var overlays: [CGWindowID: FilterWindow] = [:]
     private var screenOverlays: [FilterWindow] = []
@@ -82,12 +83,15 @@ final class Tracker {
     }
 
     func start() {
-        // CGWindowList has no change notifications: poll at 30 Hz while a mouse button is down
-        // (window drag, click that reorders windows), 7.5 Hz otherwise.
+        // CGWindowList has no change notifications: poll at 60 Hz while a mouse button is down and for
+        // half a second after (window drag; a click raises the app's window above its overlay, often
+        // ~100 ms after mouse up, measured with Tower), 7.5 Hz otherwise.
         var count = 0
-        let t = Timer(timeInterval: 1.0 / 30, repeats: true) { [weak self] _ in
+        var lastPressed = Date.distantPast
+        let t = Timer(timeInterval: 1.0 / 60, repeats: true) { [weak self] _ in
             count += 1
-            if NSEvent.pressedMouseButtons != 0 || count % 4 == 0 { self?.tick() }
+            if NSEvent.pressedMouseButtons != 0 { lastPressed = Date() }
+            if lastPressed.timeIntervalSinceNow > -0.5 || count % 8 == 0 { self?.tick() }
         }
         RunLoop.main.add(t, forMode: .common)
         timer = t
@@ -129,12 +133,24 @@ final class Tracker {
 
             let overlay = overlays[wid] ?? FilterWindow()
             overlays[wid] = overlay
-            if overlay.level.rawValue != layer { overlay.level = NSWindow.Level(rawValue: layer) }
+            // A click makes the app raise its window above the overlay, and the filter then stays off for
+            // about 1/4 s even though the overlay is back in front within 30 ms (measured with Tower).
+            // So a normal window that no other window overlaps from the front gets its overlay one level up,
+            // out of the app's reach. It can't cover another window there.
+            let raised = layer == 0 && !list[..<i].contains { w in
+                (w[kCGWindowLayer as String] as? Int) == 0 && (w[kCGWindowOwnerPID as String] as? pid_t) != Self.ownPID
+                    && (w[kCGWindowAlpha as String] as? Double ?? 1) > 0
+                    && ((w[kCGWindowBounds as String] as? NSDictionary).flatMap { CGRect(dictionaryRepresentation: $0) }?.intersects(rect) ?? false)
+            }
+            let level = raised ? layer + 1 : layer
+            if overlay.level.rawValue != level { overlay.level = NSWindow.Level(rawValue: level) }
             overlay.setLUT(lutForApp(app))
             let frame = NSRect(x: rect.minX, y: primaryHeight - rect.maxY, width: rect.width, height: rect.height)
             if overlay.frame != frame { overlay.setFrame(frame, display: false) }
             let inFront = i > 0 ? list[i - 1][kCGWindowNumber as String] as? CGWindowID : nil
-            if !overlay.isVisible || inFront != CGWindowID(overlay.windowNumber) {
+            if raised {
+                if !overlay.isVisible { overlay.orderFrontRegardless() }
+            } else if !overlay.isVisible || inFront != CGWindowID(overlay.windowNumber) {
                 overlay.order(.above, relativeTo: Int(wid))
             }
         }
